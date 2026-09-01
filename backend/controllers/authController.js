@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { Op } from 'sequelize';
 import { User, Branch } from '../models/index.js';
 
 // =========================
@@ -235,15 +236,46 @@ export const getAllUsers = async (req, res) => {
 // =========================
 export const updateUser = async (req, res) => {
   try {
-    const { role } = req.body;
-    if (!['CLIENT', 'STAFF', 'ADMIN'].includes(role)) return res.status(400).json({ success: false, message: 'Invalid user role.' });
-    const user = await User.findByPk(req.params.id);
+    const { name, email, phone, role, branchId, password } = req.body;
+    const user = await User.scope('withPassword').findByPk(req.params.id);
     if (!user) return res.status(404).json({ success: false, message: 'User not found.' });
-    await user.update({ role });
+
+    const updates = {};
+    if (name !== undefined) {
+      if (typeof name !== 'string' || !name.trim()) return res.status(400).json({ success: false, message: 'Name is required.' });
+      updates.name = name.trim();
+    }
+    if (email !== undefined) {
+      if (typeof email !== 'string' || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ success: false, message: 'A valid email is required.' });
+      const emailOwner = await User.findOne({ where: { email: email.trim(), id: { [Op.ne]: req.params.id } } });
+      if (emailOwner) return res.status(409).json({ success: false, message: 'Email already in use.' });
+      updates.email = email.trim();
+    }
+    if (phone !== undefined) updates.phone = phone?.trim() || null;
+    if (role !== undefined) {
+      if (!['CLIENT', 'STAFF', 'ADMIN'].includes(role)) return res.status(400).json({ success: false, message: 'Invalid user role.' });
+      updates.role = role;
+    }
+    if (branchId !== undefined) {
+      if (branchId) {
+        const branch = await Branch.findByPk(branchId);
+        if (!branch) return res.status(404).json({ success: false, message: 'Branch not found.' });
+      }
+      updates.branchId = branchId || null;
+    }
+    if (password !== undefined && password !== '') {
+      if (typeof password !== 'string' || password.length < 6) return res.status(400).json({ success: false, message: 'Password must be at least 6 characters long.' });
+      updates.password = await bcrypt.hash(password, 10);
+    }
+
+    if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'No user changes were provided.' });
+    await user.update(updates);
     const userResponse = user.toJSON();
     delete userResponse.password;
-    return res.status(200).json({ success: true, user: userResponse });
+    return res.status(200).json({ success: true, message: 'User updated successfully.', user: userResponse });
   } catch (error) {
+    if (error.name === 'SequelizeUniqueConstraintError') return res.status(409).json({ success: false, message: 'Email already in use.' });
+    console.error('Update User Error:', error);
     return res.status(500).json({ success: false, message: 'Server error updating user.' });
   }
 };

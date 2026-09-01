@@ -8,7 +8,7 @@ const Payment = sequelize.define('Payment', {
     primaryKey: true
   },
   amount: {
-    type: DataTypes.DECIMAL(10, 2),
+    type: DataTypes.DECIMAL(10, 3),
     allowNull: false
   },
   status: {

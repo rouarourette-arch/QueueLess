@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS services (
     name VARCHAR(255) NOT NULL,
     description TEXT,
     duration INTEGER NOT NULL CHECK (duration > 0), -- duration in minutes
-    price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
+    price DECIMAL(10, 3) NOT NULL CHECK (price >= 0),
     is_available BOOLEAN DEFAULT true,
     organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE
 );
@@ -114,7 +114,7 @@ CREATE TABLE IF NOT EXISTS notifications (
 -- 9. PAYMENTS
 CREATE TABLE IF NOT EXISTS payments (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    amount DECIMAL(10, 2) NOT NULL CHECK (amount >= 0),
+    amount DECIMAL(10, 3) NOT NULL CHECK (amount >= 0),
     status payment_status DEFAULT 'PENDING',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,

@@ -4,6 +4,10 @@ export const createBranch = async (req, res) => {
   try {
     const { name, address, workingHours, organizationId } = req.body;
 
+    if (!name?.trim() || !address?.trim() || !organizationId) {
+      return res.status(400).json({ success: false, message: 'Name, address, and organization are required.' });
+    }
+
     const organization = await Organization.findByPk(organizationId);
     if (!organization) {
       return res.status(404).json({ success: false, message: 'Organization not found.' });
@@ -68,14 +72,30 @@ export const getBranchById = async (req, res) => {
 
 export const updateBranch = async (req, res) => {
   try {
-    const { name, address, workingHours } = req.body;
     const branch = await Branch.findByPk(req.params.id);
 
     if (!branch) {
       return res.status(404).json({ success: false, message: 'Branch not found.' });
     }
 
-    await branch.update({ name, address, workingHours });
+    const { name, address, workingHours, organizationId } = req.body;
+    const updates = {};
+    if (name !== undefined) {
+      if (typeof name !== 'string' || !name.trim()) return res.status(400).json({ success: false, message: 'Branch name is required.' });
+      updates.name = name.trim();
+    }
+    if (address !== undefined) {
+      if (typeof address !== 'string' || !address.trim()) return res.status(400).json({ success: false, message: 'Branch address is required.' });
+      updates.address = address.trim();
+    }
+    if (workingHours !== undefined) updates.workingHours = workingHours;
+    if (organizationId !== undefined) {
+      const organization = await Organization.findByPk(organizationId);
+      if (!organization) return res.status(404).json({ success: false, message: 'Organization not found.' });
+      updates.organizationId = organizationId;
+    }
+    if (!Object.keys(updates).length) return res.status(400).json({ success: false, message: 'No branch changes were provided.' });
+    await branch.update(updates);
 
     return res.status(200).json({
       success: true,
@@ -93,6 +113,14 @@ export const deleteBranch = async (req, res) => {
 
     if (!branch) {
       return res.status(404).json({ success: false, message: 'Branch not found.' });
+    }
+
+    const [queueCount, userCount] = await Promise.all([
+      Queue.count({ where: { branchId: branch.id } }),
+      User.count({ where: { branchId: branch.id } })
+    ]);
+    if (queueCount || userCount) {
+      return res.status(409).json({ success: false, message: 'This branch cannot be deleted while it has assigned queues or staff. Reassign them first.' });
     }
 
     await branch.destroy();

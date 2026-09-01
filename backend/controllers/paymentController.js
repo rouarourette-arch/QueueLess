@@ -5,6 +5,10 @@ export const createPayment = async (req, res) => {
     const { amount, ticketId, appointmentId } = req.body;
     const userId = req.user.id;
 
+    if (amount === undefined || amount === null || !/^\d+(\.\d{1,3})?$/.test(String(amount)) || Number(amount) < 0) {
+      return res.status(400).json({ success: false, message: 'Payment amount must be a non-negative value with up to three decimal places.' });
+    }
+
     if (!ticketId && !appointmentId) {
       return res.status(400).json({
         success: false,
@@ -13,7 +17,7 @@ export const createPayment = async (req, res) => {
     }
 
     const payment = await Payment.create({
-      amount,
+      amount: Number(amount).toFixed(3),
       status: 'COMPLETED', // Simulated instant success
       userId,
       ticketId: ticketId || null,

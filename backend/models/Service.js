@@ -21,9 +21,9 @@ const Service = sequelize.define('Service', {
     defaultValue: 15
   },
   price: {
-    type: DataTypes.DECIMAL(10, 2),
+    type: DataTypes.DECIMAL(10, 3),
     allowNull: false,
-    defaultValue: 0.00
+    defaultValue: '0.000'
   },
   isAvailable: {
     type: DataTypes.BOOLEAN,
