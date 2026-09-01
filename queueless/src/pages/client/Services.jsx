@@ -26,7 +26,7 @@ const Services = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Available Services</h1>
+        <h1 className="page-heading text-2xl font-bold">Available Services</h1>
         <input
           type="text"
           placeholder="Search services..."

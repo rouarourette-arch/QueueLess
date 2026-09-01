@@ -15,11 +15,11 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-slate-900 border-b border-slate-800 text-white sticky top-0 z-40">
+    <nav className="app-navbar text-white sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center space-x-3">
-            <Link to="/" className="text-2xl font-black text-blue-500 tracking-tight">
+            <Link to="/" className="brand-mark text-2xl font-black">
               Queue<span className="text-white">Less</span>
             </Link>
           </div>
@@ -48,13 +48,13 @@ const Navbar = () => {
                 </Link>
                 <NotificationBell />
                 <div className="flex items-center space-x-3 pl-4 border-l border-slate-800">
-                  <span className="text-xs bg-slate-800 px-2 py-1 rounded text-blue-400 font-bold uppercase">
+                  <span className="text-[10px] bg-white/10 px-2.5 py-1 rounded-full text-cyan-200 font-bold uppercase tracking-wider">
                     {user.role}
                   </span>
                   <span className="text-sm font-semibold">{user.name}</span>
                   <button
                     onClick={handleLogout}
-                    className="bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-red-600 hover:text-white transition"
+                    className="border border-rose-300/20 bg-rose-500/10 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25 hover:text-white"
                   >
                     Logout
                   </button>
@@ -70,7 +70,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-md"
+                  className="btn-primary px-4 py-2 rounded-lg text-sm font-semibold transition"
                 >
                   Register
                 </Link>
@@ -92,12 +92,12 @@ const Navbar = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-800 px-4 pt-2 pb-4 space-y-2 border-t border-slate-700">
+        <div className="mobile-menu md:hidden bg-slate-900 px-4 pt-2 pb-4 space-y-2 border-t border-slate-700">
           <Link to="/" className="block text-slate-200 py-2">Home</Link>
           <Link to="/client/services" className="block text-slate-200 py-2">Services</Link>
           {user ? (
             <>
-              <Link to="/client/dashboard" className="block text-slate-200 py-2">Dashboard</Link>
+              <Link to={user.role === "ADMIN" ? "/admin/dashboard" : user.role === "STAFF" ? "/staff/dashboard" : "/client/dashboard"} className="block text-slate-200 py-2">Dashboard</Link>
               <button onClick={handleLogout} className="w-full text-left text-red-400 py-2">Logout</button>
             </>
           ) : (

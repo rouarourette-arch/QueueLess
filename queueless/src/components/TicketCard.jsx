@@ -18,13 +18,13 @@ const TicketCard = ({ ticket, onCancel }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+    <div className="surface rounded-xl p-5 flex flex-col justify-between stagger-item transition">
       <div className="flex justify-between items-start mb-4">
         <div>
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ticket Code</span>
           <h3 className="text-3xl font-black text-slate-800">{ticket.ticketNumber || ticket.code}</h3>
         </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-bold border ${getStatusColor(ticket.status)}`}>
+        <span className={`status-badge border ${getStatusColor(ticket.status)}`}>
           {ticket.status}
         </span>
       </div>
@@ -39,14 +39,14 @@ const TicketCard = ({ ticket, onCancel }) => {
       <div className="flex gap-2 pt-3 border-t border-slate-100">
         <button
           onClick={() => navigate(`/client/tickets/${ticket.id}`)}
-          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2 rounded-lg transition"
+          className="btn-primary flex-1 text-white font-semibold text-sm py-2 rounded-lg transition"
         >
           Details
         </button>
         {onCancel && ["WAITING", "CALLED"].includes(ticket.status) && (
           <button
             onClick={() => onCancel(ticket.id)}
-            className="px-3 bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-sm py-2 rounded-lg border border-rose-200 transition"
+            className="btn-danger px-3 font-semibold text-sm py-2 rounded-lg transition"
           >
             Cancel
           </button>

@@ -3,10 +3,12 @@ import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
 import EmptyState from "../../components/EmptyState";
+import { useToast } from "../../context/ToastContext";
 
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchReviews = async () => {
     try {
@@ -29,7 +31,7 @@ const Reviews = () => {
       await API.delete(`/reviews/${id}`);
       fetchReviews();
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to delete.");
+      showToast(err.response?.data?.message || "Failed to delete.", "error");
     }
   };
 
@@ -37,13 +39,13 @@ const Reviews = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">My Reviews</h1>
+      <h1 className="page-heading text-2xl font-bold">My Reviews</h1>
       {reviews.length === 0 ? (
         <EmptyState message="You haven't left any reviews yet." />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {reviews.map((r) => (
-            <div key={r.id} className="bg-white rounded-xl shadow border border-slate-200 p-5 space-y-2">
+            <div key={r.id} className="surface bg-white rounded-xl shadow border border-slate-200 p-5 space-y-2 stagger-item">
               <div className="flex justify-between items-center">
                 <span className="font-bold text-slate-800">{r.Service?.name || "Service"}</span>
                 <span className="text-amber-500 font-bold">{"★".repeat(r.rating)}</span>

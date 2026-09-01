@@ -4,10 +4,12 @@ import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
 import EmptyState from "../../components/EmptyState";
+import { useToast } from "../../context/ToastContext";
 
 const MyTickets = () => {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchTickets = async () => {
     try {
@@ -30,7 +32,7 @@ const MyTickets = () => {
       await API.delete(`/tickets/${id}`);
       fetchTickets();
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to cancel ticket");
+      showToast(err.response?.data?.message || "Failed to cancel ticket", "error");
     }
   };
 
@@ -42,7 +44,7 @@ const MyTickets = () => {
       <h2 className="text-2xl font-bold">My Tickets</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {tickets.map((t) => (
-          <div key={t.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex justify-between items-center">
+          <div key={t.id} className="surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex justify-between items-center stagger-item">
             <div>
               <span className="text-2xl font-black text-blue-600">{t.ticketNumber || t.code}</span>
               <p className="font-semibold text-slate-800">{t.Service?.name || "Service"}</p>

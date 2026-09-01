@@ -4,11 +4,13 @@ import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
 import EmptyState from "../../components/EmptyState";
+import { useToast } from "../../context/ToastContext";
 
 const MyAppointments = () => {
   const [appointments, setAppointments] = useState([]);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const [formData, setFormData] = useState({
     serviceId: "",
@@ -45,7 +47,7 @@ const MyAppointments = () => {
       setFormData({ serviceId: "", appointmentDate: "", appointmentTime: "" });
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || "Booking failed.");
+      showToast(err.response?.data?.message || "Booking failed.", "error");
     }
   };
 
@@ -55,7 +57,7 @@ const MyAppointments = () => {
       await API.delete(`/appointments/${id}`);
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to cancel.");
+      showToast(err.response?.data?.message || "Failed to cancel.", "error");
     }
   };
 
@@ -64,7 +66,7 @@ const MyAppointments = () => {
   return (
     <div className="space-y-8">
       {/* Book Form */}
-      <div className="bg-white rounded-xl shadow border border-slate-200 p-6">
+      <div className="surface bg-white rounded-xl shadow border border-slate-200 p-6">
         <h2 className="text-xl font-bold mb-4">Book New Appointment</h2>
         <form onSubmit={handleBook} className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <select
@@ -106,7 +108,7 @@ const MyAppointments = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {appointments.map((a) => (
-              <div key={a.id} className="bg-white rounded-xl shadow border border-slate-200 p-5 flex justify-between items-center">
+              <div key={a.id} className="surface bg-white rounded-xl shadow border border-slate-200 p-5 flex justify-between items-center stagger-item">
                 <div>
                   <h3 className="font-bold text-slate-800">{a.Service?.name || "Service"}</h3>
                   <p className="text-xs text-slate-500 mt-1">📅 {new Date(a.date).toLocaleString()}</p>

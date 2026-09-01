@@ -9,10 +9,9 @@ const ensureSeedUser = async (values, password) => {
   const user = await User.scope('withPassword').findOne({ where: { email: values.email } });
   if (!user) return User.create({ ...values, password });
 
-  // Only correct the password for a named seed account when it cannot log in.
-  if (!(await bcrypt.compare(seedPassword, user.password))) {
-    await user.update({ password });
-  }
+  const updates = { name: values.name, phone: values.phone, role: values.role, branchId: values.branchId };
+  if (!(await bcrypt.compare(seedPassword, user.password))) updates.password = password;
+  await user.update(updates);
   return user;
 };
 

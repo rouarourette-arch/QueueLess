@@ -30,7 +30,7 @@ const TicketDetails = () => {
   if (!ticket) return <div className="text-center p-8">Ticket not found</div>;
 
   return (
-    <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl p-8 shadow-xl text-center space-y-6">
+    <div className="surface max-w-md mx-auto bg-white border border-slate-200 rounded-3xl p-8 shadow-xl text-center space-y-6">
       <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Live Ticket</span>
       <h1 className="text-6xl font-black text-blue-600 tracking-tight">{ticket.ticketNumber || ticket.code}</h1>
       

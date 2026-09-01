@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
+import { useToast } from "../../context/ToastContext";
 
 const Branches = () => {
   const [branches, setBranches] = useState([]);
   const [orgs, setOrgs] = useState([]);
   const [formData, setFormData] = useState({ name: "", address: "", organizationId: "" });
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchData = async () => {
     try {
@@ -30,7 +32,7 @@ const Branches = () => {
       setFormData({ name: "", address: "", organizationId: "" });
       fetchData();
     } catch (err) {
-      alert(err.response?.data?.message || "Error creating branch");
+      showToast(err.response?.data?.message || "Error creating branch", "error");
     }
   };
 
@@ -40,7 +42,7 @@ const Branches = () => {
       await API.delete(`/branches/${id}`);
       fetchData();
     } catch (err) {
-      alert("Failed to delete branch");
+      showToast("Failed to delete branch", "error");
     }
   };
 
@@ -48,8 +50,8 @@ const Branches = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Branch Management</h1>
-      <form onSubmit={handleSubmit} className="bg-white p-4 rounded-xl border flex gap-4">
+      <h1 className="page-heading text-2xl font-bold">Branch Management</h1>
+      <form onSubmit={handleSubmit} className="surface p-4 rounded-xl border flex flex-col md:flex-row gap-4">
         <input
           type="text"
           placeholder="Branch Name"
@@ -78,7 +80,7 @@ const Branches = () => {
         <button type="submit" className="bg-blue-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Add Branch</button>
       </form>
 
-      <div className="bg-white rounded-xl border divide-y">
+      <div className="surface rounded-xl border divide-y">
         {branches.map((b) => (
           <div key={b.id} className="p-4 flex justify-between items-center">
             <div>

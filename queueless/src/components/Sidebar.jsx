@@ -42,8 +42,9 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="w-64 bg-slate-900 border-r border-slate-800 text-slate-300 min-h-[calc(100vh-4rem)] p-4 flex flex-col justify-between">
+    <aside className="app-sidebar hidden md:flex w-64 shrink-0 border-r text-slate-300 min-h-[calc(100vh-4rem)] p-4 flex-col justify-between">
       <div className="space-y-1">
+        <div className="mb-8 px-3 pt-1 text-xl font-black tracking-tight text-white">Queue<span className="text-teal-300">Less</span><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-500">Operations hub</p></div>
         <p className="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
           {user.role} Navigation
         </p>
@@ -53,7 +54,7 @@ const Sidebar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`flex items-center px-3 py-2.5 rounded-xl font-medium text-sm transition ${
+              className={`sidebar-link flex items-center px-3 py-2.5 rounded-xl font-medium text-sm transition ${
                 isActive
                   ? "bg-blue-600 text-white font-semibold shadow-md"
                   : "hover:bg-slate-800 hover:text-white"

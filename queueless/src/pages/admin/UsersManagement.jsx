@@ -2,10 +2,12 @@ import React, { useState, useEffect } from "react";
 import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
+import { useToast } from "../../context/ToastContext";
 
 const UsersManagement = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchUsers = async () => {
     try {
@@ -25,7 +27,7 @@ const UsersManagement = () => {
       await API.put(`/users/${id}`, { role });
       fetchUsers();
     } catch (err) {
-      alert("Failed to update role.");
+      showToast("Failed to update role.", "error");
     }
   };
 
@@ -33,8 +35,8 @@ const UsersManagement = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">User Roles & Access</h1>
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <h1 className="page-heading text-2xl font-bold">User Roles & Access</h1>
+      <div className="surface table-scroll">
         <table className="w-full text-left">
           <thead className="bg-slate-50 border-b text-xs font-semibold text-slate-500 uppercase">
             <tr>

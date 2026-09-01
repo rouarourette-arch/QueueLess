@@ -12,8 +12,8 @@ import { authorizeRoles } from '../middleware/roleMiddleware.js';
 
 const router = express.Router();
 
-router.get('/', getQueues);
-router.get('/:id', getQueueById);
+router.get('/', authMiddleware, getQueues);
+router.get('/:id', authMiddleware, getQueueById);
 
 router.post('/', authMiddleware, authorizeRoles('ADMIN', 'STAFF'), createQueue);
 router.post('/:id/call-next', authMiddleware, authorizeRoles('ADMIN', 'STAFF'), callNextTicket);

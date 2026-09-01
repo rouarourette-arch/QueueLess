@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
+import { useToast } from "../../context/ToastContext";
 
 const JoinQueue = () => {
   const [organizations, setOrganizations] = useState([]);
@@ -16,6 +17,7 @@ const JoinQueue = () => {
   const [selectedQueue, setSelectedQueue] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
+  const { showToast } = useToast();
 
   const navigate = useNavigate();
 
@@ -58,14 +60,14 @@ const JoinQueue = () => {
       const ticket = res.data.ticket;
       navigate(`/client/tickets/${ticket.id}`);
     } catch (err) {
-      alert(err.response?.data?.message || "Failed to join queue");
+      showToast(err.response?.data?.message || "Failed to join queue", "error");
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+    <div className="surface max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
       <h2 className="text-2xl font-bold mb-6">Join Virtual Queue</h2>
       <form onSubmit={handleJoin} className="space-y-4">
         <div>

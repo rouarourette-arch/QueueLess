@@ -1,9 +1,17 @@
 import { Queue, Branch, Ticket, Service, Notification } from '../models/index.js';
 import { Op } from 'sequelize';
 
+const isUnauthorizedStaffQueue = (req, queue) => (
+  req.user.role === 'STAFF' && (!req.user.branchId || queue.branchId !== req.user.branchId)
+);
+
 export const createQueue = async (req, res) => {
   try {
     const { name, branchId } = req.body;
+
+    if (req.user.role === 'STAFF' && (!req.user.branchId || branchId !== req.user.branchId)) {
+      return res.status(403).json({ success: false, message: 'Not authorized for this branch.' });
+    }
 
     const branch = await Branch.findByPk(branchId);
     if (!branch) {
@@ -25,7 +33,9 @@ export const createQueue = async (req, res) => {
 export const getQueues = async (req, res) => {
   try {
     const { branchId } = req.query;
-    const where = branchId ? { branchId } : {};
+    const where = req.user.role === 'STAFF'
+      ? { branchId: req.user.branchId || '__unassigned__' }
+      : (branchId ? { branchId } : {});
 
     const queues = await Queue.findAll({
       where,
@@ -71,6 +81,10 @@ export const getQueueById = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Queue not found.' });
     }
 
+    if (isUnauthorizedStaffQueue(req, queue)) {
+      return res.status(403).json({ success: false, message: 'Not authorized for this queue.' });
+    }
+
     const waitingCount = await Ticket.count({
       where: { queueId: queue.id, status: 'WAITING' }
     });
@@ -94,6 +108,10 @@ export const updateQueue = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Queue not found.' });
     }
 
+    if (isUnauthorizedStaffQueue(req, queue)) {
+      return res.status(403).json({ success: false, message: 'Not authorized for this queue.' });
+    }
+
     await queue.update({ name, isActive });
 
     return res.status(200).json({
@@ -114,6 +132,10 @@ export const deleteQueue = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Queue not found.' });
     }
 
+    if (isUnauthorizedStaffQueue(req, queue)) {
+      return res.status(403).json({ success: false, message: 'Not authorized for this queue.' });
+    }
+
     await queue.destroy();
 
     return res.status(200).json({
@@ -129,7 +151,7 @@ export const callNextTicket = async (req, res) => {
   try {
     const queue = await Queue.findByPk(req.params.id);
     if (!queue) return res.status(404).json({ success: false, message: 'Queue not found.' });
-    if (req.user.role === 'STAFF' && queue.branchId !== req.user.branchId) {
+    if (isUnauthorizedStaffQueue(req, queue)) {
       return res.status(403).json({ success: false, message: 'Not authorized for this queue.' });
     }
     const ticket = await Ticket.findOne({ where: { queueId: queue.id, status: 'WAITING' }, order: [['position', 'ASC']] });

@@ -18,8 +18,8 @@ const PaymentsManagement = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Payments Record</h1>
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <h1 className="page-heading text-2xl font-bold">Payments Record</h1>
+      <div className="surface table-scroll">
         <table className="w-full text-left">
           <thead className="bg-slate-50 border-b text-xs font-semibold text-slate-500 uppercase">
             <tr>

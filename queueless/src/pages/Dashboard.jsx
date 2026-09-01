@@ -4,9 +4,9 @@ import Sidebar from "../components/Sidebar";
 
 const Dashboard = () => {
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] bg-slate-50">
+    <div className="dashboard-shell flex min-h-[calc(100vh-4rem)]">
       <Sidebar />
-      <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto overflow-y-auto">
+      <main className="dashboard-main page-enter flex-1 p-5 sm:p-7 lg:p-10 mx-auto overflow-y-auto">
         <Outlet />
       </main>
     </div>

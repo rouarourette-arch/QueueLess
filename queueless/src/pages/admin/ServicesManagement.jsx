@@ -2,10 +2,12 @@ import React, { useState, useEffect } from "react";
 import API from "../../api/axiosInstance";
 import { getArrayResponse } from "../../api/responseUtils";
 import Loading from "../../components/Loading";
+import { useToast } from "../../context/ToastContext";
 
 const ServicesManagement = () => {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchServices = async () => {
     try {
@@ -25,7 +27,7 @@ const ServicesManagement = () => {
       await API.put(`/services/${id}`, { isAvailable: !isAvailable });
       fetchServices();
     } catch (err) {
-      alert("Failed to toggle availability");
+      showToast("Failed to toggle availability", "error");
     }
   };
 
@@ -33,8 +35,8 @@ const ServicesManagement = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Services Control</h1>
-      <div className="bg-white rounded-xl border divide-y">
+      <h1 className="page-heading text-2xl font-bold">Services Control</h1>
+      <div className="surface rounded-xl border divide-y">
         {services.map((s) => (
           <div key={s.id} className="p-4 flex justify-between items-center">
             <div>

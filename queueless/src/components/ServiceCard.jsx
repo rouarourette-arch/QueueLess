@@ -5,7 +5,7 @@ const ServiceCard = ({ service, onJoinQueue, onBookAppointment }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white rounded-xl shadow border border-slate-200 p-5 flex flex-col justify-between">
+    <div className="surface rounded-xl p-5 flex flex-col justify-between stagger-item">
       <div>
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-bold text-slate-800">{service.name}</h3>
@@ -22,7 +22,7 @@ const ServiceCard = ({ service, onJoinQueue, onBookAppointment }) => {
       <div className="flex gap-2 pt-3 border-t border-slate-100">
         <button
           onClick={() => onJoinQueue ? onJoinQueue(service.id) : navigate("/client/join-queue")}
-          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2 rounded-lg transition"
+            className="btn-primary flex-1 text-white font-semibold text-sm py-2 rounded-lg transition"
         >
           Join Queue
         </button>

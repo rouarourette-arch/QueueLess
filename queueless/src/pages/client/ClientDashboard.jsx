@@ -31,12 +31,13 @@ const ClientDashboard = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Welcome back, {user?.name}!</h1>
-        <p className="text-slate-500 text-sm">Here is your live status summary.</p>
+        <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-700">Personal dashboard</p>
+        <h1 className="page-heading mt-2 text-3xl font-bold">Welcome back, {user?.name}!</h1>
+        <p className="page-subtitle text-sm">Here is your live status summary.</p>
       </div>
 
       {activeTicket ? (
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-xl">
+        <div className="active-ticket rounded-2xl p-6 text-white shadow-xl">
           <div className="flex justify-between items-start">
             <div>
               <span className="bg-white/20 text-xs px-3 py-1 rounded-full font-bold">Active Ticket</span>
@@ -59,7 +60,7 @@ const ClientDashboard = () => {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
+        <div className="surface bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4">
           <h3 className="text-xl font-bold">No Active Ticket</h3>
           <p className="text-slate-500 text-sm">You are currently not waiting in any virtual line.</p>
           <Link

@@ -35,9 +35,10 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-8">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-8 space-y-6">
+    <div className="auth-shell min-h-[80vh] flex items-center justify-center px-4 py-10">
+      <div className="auth-card max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 space-y-6">
         <div className="text-center">
+          <p className="auth-accent text-xs font-bold uppercase tracking-[.18em] mb-3">Start waiting less</p>
           <h2 className="text-3xl font-extrabold text-slate-900">Create Account</h2>
           <p className="text-sm text-slate-500 mt-2">Join QueueLess to save your waiting time</p>
         </div>
